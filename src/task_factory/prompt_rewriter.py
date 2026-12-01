@@ -236,3 +236,4 @@ def rewrite_all_axes(
         }
         out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return results
+
