@@ -20,12 +20,13 @@
 ## Slide 4: Key Features
 - AST-based repository indexer (`repo_analyzer.py`)
 - Programmatic 5-axis diversity & anti-bugfix/anti-leak guardrails (`variation_engine.py`)
+- **Automatic Prompt & Spec Rewriter Agent** (`prompt_rewriter.py`) with leakage guard & `prompt_rewrites.json` audit log
 - Pluggable synthesis (`anthropic`, `gemini`, `openai`, `spec`, `mock`) with 3-round self-repair (`llm_client.py`)
 - Harbor `0.25.x` (`schema_version = "1.4"`) builder & structure checker (`harbor_builder.py`)
 - Automated `nop` / `oracle` Docker runner (`validator.py`) & AST mutator (`mutation_tester.py`)
 
 ## Slide 5: Process Flow
-`Baseline Repo (pallets/click @ cf19179e...)` → `AST & Test Inventory` → `5-Axis Spec Synthesis` → `Local Temp-Copy Verify & Repair` → `Harbor v0.25.x Packaging` → `Docker Harbor Validation (nop=0.0, oracle=1.0)` → `AST Mutation Testing (100% Killed)`
+`Baseline Repo (pallets/click @ cf19179e...)` → `AST & Test Inventory` → `Prompt Rewriter Agent (Raw -> Rewritten Spec + Leakage Check)` → `5-Axis Spec Synthesis` → `Local Temp-Copy Verify & Repair` → `Harbor v0.25.x Packaging` → `Docker Harbor Validation (nop=0.0, oracle=1.0)` → `AST Mutation Testing (100% Killed)`
 
 ## Slide 6: CLI / Dashboard Wireframe
 ```text
@@ -42,16 +43,22 @@ $ task-factory mutate --tasks-dir generated_tasks --repo baselines/click
 
 ## Slide 7: Architecture Diagram
 ```
-+------------------+     +--------------------+     +-------------------+
-| repo_analyzer.py | --> | variation_engine.py| --> |   llm_client.py   |
-| (AST + Git SHA)  |     | (5 Axes + Guards)  |     | (Synthesis+Repair)|
-+------------------+     +--------------------+     +-------------------+
++------------------+     +--------------------+     +--------------------+
+| repo_analyzer.py | --> | variation_engine.py| --> | prompt_rewriter.py |
+| (AST + Git SHA)  |     | (5 Axes + Guards)  |     | (Raw->Spec+LeakChk)|
++------------------+     +--------------------+     +--------------------+
                                                               |
                                                               v
-+------------------+     +--------------------+     +-------------------+
-|mutation_tester.py| <-- |    validator.py    | <-- | harbor_builder.py |
-| (AST Kill Rate)  |     | (Harbor nop/oracle)|     | (Task v1.4 Emit)  |
-+------------------+     +--------------------+     +-------------------+
++------------------+     +--------------------+     +--------------------+
+|mutation_tester.py| <-- |    validator.py    | <-- |   llm_client.py    |
+| (AST Kill Rate)  |     | (Harbor nop/oracle)|     | (Synthesis+Repair) |
++------------------+     +--------------------+     +--------------------+
+                                                              ^
+                                                              |
+                                                    +--------------------+
+                                                    | harbor_builder.py  |
+                                                    | (Task v1.4 Emit)   |
+                                                    +--------------------+
 ```
 
 ## Slide 8: Tech Stack

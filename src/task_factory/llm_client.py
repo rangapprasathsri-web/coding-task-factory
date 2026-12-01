@@ -11,7 +11,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from task_factory.models import RepoSnapshot, TaskSpec
+from task_factory.models import RepoSnapshot, RewrittenPromptSpec, TaskSpec
+from task_factory.prompt_rewriter import rewrite_prompt
 from task_factory.variation_engine import VARIATION_AXES, VariationAxis
 
 
@@ -30,7 +31,13 @@ def detect_provider() -> str:
     return "spec"
 
 
-def _build_prompt(axis: VariationAxis, snapshot: RepoSnapshot, excerpts: str) -> str:
+def _build_prompt(
+    axis: VariationAxis,
+    snapshot: RepoSnapshot,
+    excerpts: str,
+    rewritten: RewrittenPromptSpec | None = None,
+) -> str:
+    rewritten_spec = rewritten or rewrite_prompt(axis, snapshot, provider="spec")
     modules_summary = "\n".join(
         f"- {m.path} ({m.line_count} lines): classes={m.classes[:8]}, funcs={m.public_functions[:8]}"
         for m in snapshot.modules[:20]
@@ -40,7 +47,9 @@ def _build_prompt(axis: VariationAxis, snapshot: RepoSnapshot, excerpts: str) ->
         f"You are designing a feature-development coding benchmark task for {snapshot.repo_name} "
         f"at base commit {snapshot.base_commit} ({snapshot.tag_or_ref}).\n\n"
         f"Variation Axis: {axis.axis_id} ({axis.label})\n"
-        f"Axis Description: {axis.description}\n\n"
+        f"Target Slug: {rewritten_spec.slug}\n\n"
+        f"Rewritten Engineering Specification (MUST follow strictly):\n"
+        f"{rewritten_spec.rewritten_prompt}\n\n"
         f"Repository Modules:\n{modules_summary}\n\n"
         f"Available Regression Test Files:\n{tests_summary}\n\n"
         f"Relevant Source Excerpts:\n{excerpts}\n\n"

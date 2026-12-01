@@ -20,8 +20,12 @@
    ```
 3. Point out the 5-axis behavioral variation engine (`parameter_validation`, `help_introspection`, `env_precedence`, `group_dispatch`, `completion_ergonomics`) in `src/task_factory/variation_engine.py`.
 
-## 1:15 – 2:30 | Automated Task Generation & Harbor Packaging
-1. Run generation + local patch/test self-verification + Harbor structure check:
+## 1:15 – 2:30 | Prompt Rewriter Agent, Task Generation & Harbor Packaging
+1. Run the Prompt Rewriter Agent and inspect `validation_evidence/prompt_rewrites.json`:
+   ```bash
+   task-factory rewrite --provider auto --repo baselines/click --out validation_evidence/prompt_rewrites.json
+   ```
+2. Run generation + local patch/test self-verification + Harbor structure check:
    ```bash
    task-factory generate --provider auto --spec-dir specs --repo baselines/click --out generated_tasks
    task-factory check-structure --tasks-dir generated_tasks

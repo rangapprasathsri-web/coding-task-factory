@@ -1,0 +1,44 @@
+{
+  "repo": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "provider": "spec",
+  "total_rewrites": 5,
+  "all_leakage_checks_passed": true,
+  "rewrites": [
+    {
+      "variation_axis": "parameter_validation",
+      "slug": "mutually-exclusive-options",
+      "raw_seed_prompt": "Add support for mutually exclusive CLI options in Click so users cannot pass conflicting flags together.",
+      "rewritten_prompt": "## Feature Specification: Mutually Exclusive Option Groups\n### Objective\nAdd support for mutually exclusive CLI options in Click so users cannot pass conflicting flags together.\n\n### Public API & CLI Surface\n- Extend `click.Option.__init__` with `mutually_exclusive: Sequence[str] = ()`, stored as `self.mutually_exclusive: tuple[str, ...] = tuple(mutually_exclusive)`.\n- Validate constraints in `Command.parse_args(ctx, args)` after all parameters are processed.\n\n### Error Handling & Edge Cases\n- Trigger conflict checks only when both options have `ParameterSource.COMMANDLINE`.\n- Raise `click.UsageError` with `ctx=ctx` and message: `\"Illegal usage: option '<opt>' cannot be used together with '<other>'.\"`.\n- Options supplied via defaults or environment variables must not trigger conflicts.\n\n### Backward Compatibility & Acceptance Criteria\n- Existing `Option` and `Command.parse_args` behavior when `mutually_exclusive` is empty must remain unchanged.",
+      "leakage_check_passed": true
+    },
+    {
+      "variation_axis": "help_introspection",
+      "slug": "json-schema-help-export",
+      "raw_seed_prompt": "Add a way to export a Click command or group structure as a JSON-serializable schema dictionary without changing --help.",
+      "rewritten_prompt": "## Feature Specification: Structured JSON Command Schema Export\n### Objective\nAdd a way to export a Click command or group structure as a JSON-serializable schema dictionary without changing --help.\n\n### Public API & CLI Surface\n- Add `Command.to_schema_dict(self, ctx: Context | None = None) -> dict[str, Any]` returning `name`, `help`, `short_help`, `hidden`, `deprecated`, and `params`.\n- Each parameter entry includes `name`, `param_type`, `type`, `required`, `multiple`, `opts`, `default`, and `help`.\n- Add `Group.to_schema_dict(self, ctx: Context | None = None) -> dict[str, Any]` extending the command schema with recursive `commands` mapping.\n\n### Error Handling & Edge Cases\n- Create a default `Context` when `ctx is None`; convert `UNSET` or callable defaults to `None` for JSON serializability.\n\n### Backward Compatibility & Acceptance Criteria\n- Default `--help` output and `to_info_dict` must remain completely unchanged.",
+      "leakage_check_passed": true
+    },
+    {
+      "variation_axis": "env_precedence",
+      "slug": "prefixed-envvar-resolution",
+      "raw_seed_prompt": "Allow Click Context to resolve flat PREFIX_PARAM environment variables across commands and subcommands.",
+      "rewritten_prompt": "## Feature Specification: Flat Prefix-Scoped Environment Variable Resolution\n### Objective\nAllow Click Context to resolve flat PREFIX_PARAM environment variables across commands and subcommands.\n\n### Public API & CLI Surface\n- Extend `Context.__init__` with `envvar_prefix: str | None = None`, normalized with `.upper().replace(\"-\", \"_\")` and inherited from `parent.envvar_prefix` without appending subcommand names.\n- In `Option.resolve_envvar_value(ctx)`, fall back to `os.environ.get(f\"{ctx.envvar_prefix}_{self.name.upper()}\")` when `self.allow_from_autoenv` is True.\n\n### Error Handling & Edge Cases\n- Precedence order: explicit CLI args > `self.envvar` > `ctx.auto_envvar_prefix` > `ctx.envvar_prefix` > default.\n- Respect `allow_from_autoenv=False` and empty string envvars.\n\n### Backward Compatibility & Acceptance Criteria\n- Existing `auto_envvar_prefix` and `ParameterSource.ENVIRONMENT` tracking must remain intact.",
+      "leakage_check_passed": true
+    },
+    {
+      "variation_axis": "group_dispatch",
+      "slug": "group-command-aliases",
+      "raw_seed_prompt": "Support subcommand aliases on Click Command and Group so users can invoke commands by short aliases.",
+      "rewritten_prompt": "## Feature Specification: Subcommand Aliases in Command Groups\n### Objective\nSupport subcommand aliases on Click Command and Group so users can invoke commands by short aliases.\n\n### Public API & CLI Surface\n- Extend `Command.__init__` with `aliases: Sequence[str] = ()`, stored as `self.aliases: tuple[str, ...]`.\n- Update `Group.get_command(ctx, cmd_name)` to fall back to matching `cmd.aliases` when primary lookup misses.\n- Update `Group.format_commands(ctx, formatter)` to append `(aliases: a, b)` to help text when aliases exist.\n\n### Error Handling & Edge Cases\n- Unknown command names matching neither primary names nor aliases must still fail with `NoSuchCommand` (exit code 2).\n\n### Backward Compatibility & Acceptance Criteria\n- Commands without aliases must render identically to baseline.",
+      "leakage_check_passed": true
+    },
+    {
+      "variation_axis": "completion_ergonomics",
+      "slug": "completion-candidate-ranking",
+      "raw_seed_prompt": "Add priority metadata to Click CompletionItem and rank shell completion candidates deterministically.",
+      "rewritten_prompt": "## Feature Specification: Priority-Aware Shell Completion Candidate Ranking\n### Objective\nAdd priority metadata to Click CompletionItem and rank shell completion candidates deterministically.\n\n### Public API & CLI Surface\n- Extend `CompletionItem.__init__` with `priority: int = 0` (included in `__slots__`).\n- Update `ShellComplete.get_completions(args, incomplete)` to stably sort candidates by `(-priority, 0 if str(value).startswith(incomplete) else 1)` when `incomplete` is non-empty or any `priority != 0`.\n\n### Error Handling & Edge Cases\n- Preserve relative insertion order among candidates with equal `(priority, prefix_match)`.\n\n### Backward Compatibility & Acceptance Criteria\n- Default completion ordering when `incomplete == \"\"` and all priorities are `0` must remain unchanged.",
+      "leakage_check_passed": true
+    }
+  ]
+}

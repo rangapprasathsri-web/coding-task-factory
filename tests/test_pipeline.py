@@ -11,6 +11,7 @@ from task_factory.harbor_builder import build_harbor_task, validate_harbor_struc
 from task_factory.llm_client import MockProvider, SpecDirectoryProvider, detect_provider
 from task_factory.models import RepoSnapshot, TaskSpec
 from task_factory.mutation_tester import _generate_mutants, _parse_changed_lines
+from task_factory.prompt_rewriter import check_prompt_leakage, rewrite_all_axes
 from task_factory.repo_analyzer import analyze_repo, verify_clean_git
 from task_factory.validator import _parse_reward
 from task_factory.variation_engine import (
@@ -159,4 +160,31 @@ def test_parse_reward(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert _parse_reward(tmp_path) == 0.0
+
+
+def test_prompt_rewriter_leakage_guard() -> None:
+    assert check_prompt_leakage("Add Option.mutually_exclusive raising UsageError.") is True
+    assert check_prompt_leakage("See diff --git a/src/click/core.py") is False
+    assert check_prompt_leakage("Hunk @@ -10,2 +10,3 @@") is False
+    assert check_prompt_leakage("Edit around line 42 in core.py") is False
+    assert check_prompt_leakage("Check src/click/core.py:1090") is False
+
+
+def test_prompt_rewriter_all_axes(tmp_path: Path) -> None:
+    snap = RepoSnapshot(
+        repo_name="pallets/click",
+        repo_path="/tmp/click",
+        base_commit="d" * 40,
+        tag_or_ref="8.5.1",
+        license_name="BSD-3-Clause",
+        test_files=["tests/test_basic.py"],
+    )
+    out_json = tmp_path / "prompt_rewrites.json"
+    rewrites = rewrite_all_axes(snap, provider="spec", log_path=out_json)
+    assert len(rewrites) == 5
+    assert all(r.leakage_check_passed for r in rewrites)
+    data = json.loads(out_json.read_text(encoding="utf-8"))
+    assert data["all_leakage_checks_passed"] is True
+    assert data["total_rewrites"] == 5
+
 

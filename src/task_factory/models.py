@@ -33,6 +33,20 @@ class RepoSnapshot:
 
 
 @dataclass
+class RewrittenPromptSpec:
+    """Structured output of the Prompt Rewriter Agent."""
+
+    variation_axis: str
+    slug: str
+    raw_seed_prompt: str
+    rewritten_prompt: str
+    leakage_check_passed: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
 class TaskSpec:
     """Complete specification for generating a single Harbor task."""
 

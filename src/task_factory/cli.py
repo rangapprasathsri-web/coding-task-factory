@@ -14,6 +14,7 @@ from task_factory.llm_client import (
     verify_and_repair_spec,
 )
 from task_factory.mutation_tester import mutate_all_tasks
+from task_factory.prompt_rewriter import rewrite_all_axes
 from task_factory.repo_analyzer import analyze_repo
 from task_factory.validator import validate_all_tasks
 from task_factory.variation_engine import validate_task_specs
@@ -28,9 +29,30 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_rewrite(args: argparse.Namespace) -> int:
+    snapshot = analyze_repo(args.repo)
+    provider_name = args.provider
+    if provider_name == "auto":
+        from task_factory.llm_client import detect_provider
+
+        provider_name = detect_provider()
+    rewrites = rewrite_all_axes(snapshot, provider=provider_name, log_path=args.out)
+    for r in rewrites:
+        print(
+            f"{r.variation_axis} ({r.slug}): "
+            f"leakage_check_passed={r.leakage_check_passed}"
+        )
+    return 0
+
+
 def _cmd_generate(args: argparse.Namespace) -> int:
     snapshot = analyze_repo(args.repo)
     provider = get_provider(args.provider, spec_dir=args.spec_dir)
+    rewrite_all_axes(
+        snapshot,
+        provider=provider.name,
+        log_path=args.rewrites_log,
+    )
     excerpts = collect_source_excerpts(args.repo)
     specs = provider.synthesize_all(snapshot, excerpts)
     validate_task_specs(specs, require_all_axes=not args.allow_partial)
@@ -117,11 +139,18 @@ def main(argv: list[str] | None = None) -> int:
     p_analyze.add_argument("--out", default="")
     p_analyze.set_defaults(func=_cmd_analyze)
 
+    p_rewrite = sub.add_parser("rewrite", help="Run Prompt Rewriter Agent across 5 axes")
+    p_rewrite.add_argument("--provider", default="auto", choices=["auto", "anthropic", "gemini", "openai", "spec", "mock"])
+    p_rewrite.add_argument("--repo", default="baselines/click")
+    p_rewrite.add_argument("--out", default="validation_evidence/prompt_rewrites.json")
+    p_rewrite.set_defaults(func=_cmd_rewrite)
+
     p_gen = sub.add_parser("generate", help="Generate Harbor task packages")
     p_gen.add_argument("--provider", default="auto", choices=["auto", "anthropic", "gemini", "openai", "spec", "mock"])
     p_gen.add_argument("--spec-dir", default="specs")
     p_gen.add_argument("--repo", default="baselines/click")
     p_gen.add_argument("--out", default="generated_tasks")
+    p_gen.add_argument("--rewrites-log", default="validation_evidence/prompt_rewrites.json")
     p_gen.add_argument("--max-repairs", type=int, default=3)
     p_gen.add_argument("--allow-partial", action="store_true")
     p_gen.add_argument("--skip-local-verify", action="store_true")
