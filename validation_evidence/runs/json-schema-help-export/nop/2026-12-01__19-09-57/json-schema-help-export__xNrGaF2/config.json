@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "generated_tasks/json-schema-help-export"
+    },
+    "trial_name": "json-schema-help-export__xNrGaF2",
+    "trials_dir": "validation_evidence/runs/json-schema-help-export/nop/2026-12-01__19-09-57",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ec19599b-c642-407c-9de5-51a9c56cdcda"
+}

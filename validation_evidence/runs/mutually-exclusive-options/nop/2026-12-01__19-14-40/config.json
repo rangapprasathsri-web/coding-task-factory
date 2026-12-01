@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "validation_evidence/runs/mutually-exclusive-options/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/mutually-exclusive-options"
+        }
+    ]
+}

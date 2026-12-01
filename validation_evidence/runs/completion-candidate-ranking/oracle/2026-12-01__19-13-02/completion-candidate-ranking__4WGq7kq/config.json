@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks/completion-candidate-ranking"
+    },
+    "trial_name": "completion-candidate-ranking__4WGq7kq",
+    "trials_dir": "validation_evidence/runs/completion-candidate-ranking/oracle/2026-12-01__19-13-02",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "74d3991b-6619-4c13-afbd-71b784e74bce"
+}

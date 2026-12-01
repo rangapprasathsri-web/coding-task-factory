@@ -1,0 +1,4 @@
+[
+  "tests/test_feature_json_schema_help_export.py::test_command_to_schema_dict_json_serializable",
+  "tests/test_feature_json_schema_help_export.py::test_group_to_schema_dict_includes_subcommands"
+]

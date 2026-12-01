@@ -1,0 +1,46 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -334,6 +334,7 @@ class Context:
+     token_normalize_func: t.Callable[[str], str] | None
+     resilient_parsing: bool
+     auto_envvar_prefix: str | None
++    envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+@@ -360,6 +361,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        envvar_prefix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -495,6 +497,13 @@ class Context:
+ 
+         self.auto_envvar_prefix = auto_envvar_prefix
+ 
++        if envvar_prefix is None and parent is not None:
++            envvar_prefix = parent.envvar_prefix
++        elif envvar_prefix is not None:
++            envvar_prefix = envvar_prefix.upper().replace("-", "_")
++
++        self.envvar_prefix = envvar_prefix
++
+         if color is None and parent is not None:
+             color = parent.color
+ 
+@@ -3574,6 +3583,12 @@ class Option(Parameter):
+             if rv:
+                 return rv
+ 
++        if self.allow_from_autoenv and ctx.envvar_prefix is not None and self.name:
++            envvar = f"{ctx.envvar_prefix}_{self.name.upper()}"
++            rv = os.environ.get(envvar)
++            if rv:
++                return rv
++
+         return None
+ 
+     def value_from_envvar(self, ctx: Context) -> t.Any:

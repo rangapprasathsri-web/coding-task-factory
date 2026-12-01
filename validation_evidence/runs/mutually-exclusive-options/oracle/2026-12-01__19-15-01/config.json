@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "validation_evidence/runs/mutually-exclusive-options/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/mutually-exclusive-options"
+        }
+    ]
+}

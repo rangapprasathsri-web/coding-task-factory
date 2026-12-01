@@ -1,0 +1,63 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1088,6 +1088,37 @@ class Command:
+             "deprecated": self.deprecated,
+         }
+ 
++    def to_schema_dict(self, ctx: Context | None = None) -> dict[str, t.Any]:
++        """Return a JSON-serializable schema dictionary describing this command."""
++        if ctx is None:
++            ctx = self.context_class(self, info_name=self.name)
++        params_schema: list[dict[str, t.Any]] = []
++        for param in self.get_params(ctx):
++            raw_default = param.default
++            default_val = (
++                None if (raw_default is UNSET or callable(raw_default)) else raw_default
++            )
++            params_schema.append(
++                {
++                    "name": param.name,
++                    "param_type": param.param_type_name,
++                    "type": param.type.name,
++                    "required": param.required,
++                    "multiple": param.multiple,
++                    "opts": list(param.opts),
++                    "default": default_val,
++                    "help": getattr(param, "help", None),
++                }
++            )
++        return {
++            "name": self.name,
++            "help": self.help,
++            "short_help": self.get_short_help_str(),
++            "hidden": self.hidden,
++            "deprecated": self.deprecated,
++            "params": params_schema,
++        }
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 
+@@ -1800,6 +1831,21 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
++    def to_schema_dict(self, ctx: Context | None = None) -> dict[str, t.Any]:
++        """Return a JSON-serializable schema dictionary including subcommands."""
++        if ctx is None:
++            ctx = self.context_class(self, info_name=self.name)
++        schema = super().to_schema_dict(ctx)
++        commands_schema: dict[str, t.Any] = {}
++        for name in self.list_commands(ctx):
++            cmd = self.get_command(ctx, name)
++            if cmd is None:
++                continue
++            sub_ctx = ctx._make_sub_context(cmd)
++            commands_schema[name] = cmd.to_schema_dict(sub_ctx)
++        schema["commands"] = commands_schema
++        return schema
++
+     def add_command(self, cmd: Command, name: str | None = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.

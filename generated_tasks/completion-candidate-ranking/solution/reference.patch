@@ -1,0 +1,43 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -83,18 +83,20 @@ class CompletionItem(t.Generic[_ValueT_co]):
+         shell support could use it.
+     """
+ 
+-    __slots__ = ("value", "type", "help", "_info")
++    __slots__ = ("value", "type", "help", "priority", "_info")
+ 
+     def __init__(
+         self,
+         value: _ValueT_co,
+         type: str = "plain",
+         help: str | None = None,
++        priority: int = 0,
+         **kwargs: t.Any,
+     ) -> None:
+         self.value: _ValueT_co = value
+         self.type: str = type
+         self.help: str | None = help
++        self.priority: int = priority
+         self._info = kwargs
+ 
+     def __getattr__(self, name: str) -> t.Any:
+@@ -362,7 +364,16 @@ class ShellComplete:
+         """
+         ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+-        return obj.shell_complete(ctx, incomplete)
++        items = obj.shell_complete(ctx, incomplete)
++        if items and (incomplete or any(getattr(item, "priority", 0) != 0 for item in items)):
++            items = sorted(
++                items,
++                key=lambda item: (
++                    -getattr(item, "priority", 0),
++                    0 if str(item.value).startswith(incomplete) else 1,
++                ),
++            )
++        return items
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+         """Format a completion item into the form recognized by the

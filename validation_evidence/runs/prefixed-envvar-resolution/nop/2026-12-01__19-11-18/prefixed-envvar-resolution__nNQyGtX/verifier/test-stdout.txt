@@ -1,0 +1,79 @@
+........................................................................ [ 51%]
+...................................................................      [100%]
+139 passed in 0.23s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_flat_envvar_prefix_on_subcommand _____________________
+
+runner = <click.testing.CliRunner object at 0x7f10a471f5c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f10a4744680>
+
+    def test_flat_envvar_prefix_on_subcommand(runner, monkeypatch):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.option("--token", default="none")
+        @click.pass_context
+        def deploy(ctx, token):
+            src = ctx.get_parameter_source("token")
+            click.echo(f"{token}:{src.name}")
+    
+        monkeypatch.setenv("MY_APP_TOKEN", "secret123")
+        res = runner.invoke(cli, ["deploy"], envvar_prefix="my-app")
+>       assert res.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'envvar_prefix'")>.exit_code
+
+tests/test_feature_prefixed_envvar_resolution.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_prefixed_envvar_resolution.py::test_flat_envvar_prefix_on_subcommand
+1 failed in 0.02s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_cli_overrides_envvar_prefix _______________________
+
+runner = <click.testing.CliRunner object at 0x7fb7f7dd5f10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb7f7197ef0>
+
+    def test_cli_overrides_envvar_prefix(runner, monkeypatch):
+        @click.command(context_settings={"envvar_prefix": "TOOL"})
+        @click.option("--port", default=8000, type=int)
+        def serve(port):
+            click.echo(str(port))
+    
+        monkeypatch.setenv("TOOL_PORT", "9000")
+        res_env = runner.invoke(serve, [])
+>       assert res_env.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'envvar_prefix'")>.exit_code
+
+tests/test_feature_prefixed_envvar_resolution.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_prefixed_envvar_resolution.py::test_cli_overrides_envvar_prefix
+1 failed in 0.02s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_allow_from_autoenv_false_skips_envvar_prefix _______________
+
+runner = <click.testing.CliRunner object at 0x7f5a8d79bb90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5a8d79bad0>
+
+    def test_allow_from_autoenv_false_skips_envvar_prefix(runner, monkeypatch):
+        @click.command(context_settings={"envvar_prefix": "TOOL"})
+        @click.option("--secret", default="fallback", allow_from_autoenv=False)
+        def cmd(secret):
+            click.echo(secret)
+    
+        monkeypatch.setenv("TOOL_SECRET", "leaked")
+        res = runner.invoke(cmd, [])
+>       assert res.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'envvar_prefix'")>.exit_code
+
+tests/test_feature_prefixed_envvar_resolution.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_prefixed_envvar_resolution.py::test_allow_from_autoenv_false_skips_envvar_prefix
+1 failed in 0.02s
+fail_to_pass: 0/3 -> reward=0.0

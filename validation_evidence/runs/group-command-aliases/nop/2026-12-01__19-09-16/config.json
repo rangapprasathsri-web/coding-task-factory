@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-01__19-09-16",
+    "jobs_dir": "validation_evidence/runs/group-command-aliases/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/group-command-aliases"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks/json-schema-help-export"
+    },
+    "trial_name": "json-schema-help-export__dutuFQH",
+    "trials_dir": "validation_evidence/runs/json-schema-help-export/oracle/2026-12-01__19-10-17",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3c1a8361-f6d9-4c9b-9144-afc7def2792b"
+}

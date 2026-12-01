@@ -1,0 +1,24 @@
+schema_version = "1.4"
+
+[task]
+name = "innodata-ctf/json-schema-help-export"
+title = "Structured JSON Command Schema Export"
+description = "Add Command.to_schema_dict and Group.to_schema_dict for structured, JSON-serializable CLI introspection without altering --help."
+
+[metadata]
+repo = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+variation_axis = "help_introspection"
+difficulty = "medium"
+tags = ["help_introspection", "json-schema", "introspection"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 600.0

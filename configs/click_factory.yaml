@@ -1,0 +1,30 @@
+repo:
+  name: pallets/click
+  url: https://github.com/pallets/click.git
+  tag: "8.5.1"
+  license: BSD-3-Clause
+  local_path: baselines/click
+
+pipeline:
+  out_dir: generated_tasks
+  spec_dir: specs
+  runs_dir: validation_evidence/runs
+  validation_report: validation_evidence/validation_report.json
+  mutation_report: validation_evidence/mutation_report.json
+  max_repairs: 3
+
+harbor:
+  schema_version: "1.4"
+  docker_base_image: python:3.12-slim
+  workdir: /app
+  verifier_timeout_sec: 300.0
+  agent_timeout_sec: 600.0
+  build_timeout_sec: 600.0
+
+axes:
+  - parameter_validation
+  - help_introspection
+  - env_precedence
+  - group_dispatch
+  - completion_ergonomics
+

@@ -1,0 +1,245 @@
+{
+  "total_tasks": 5,
+  "total_mutants": 24,
+  "killed_mutants": 24,
+  "overall_kill_rate": 1.0,
+  "tasks": [
+    {
+      "slug": "completion-candidate-ranking",
+      "total_mutants": 4,
+      "killed_mutants": 4,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "outcomes": [
+        {
+          "mutant_id": "completion-candidate-ranking-m1",
+          "file_path": "src/click/shell_completion.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 368",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "completion-candidate-ranking-m2",
+          "file_path": "src/click/shell_completion.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 368",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "completion-candidate-ranking-m3",
+          "file_path": "src/click/shell_completion.py",
+          "mutation_kind": "drop_usub",
+          "description": "Invert unary minus at line 372",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "completion-candidate-ranking-m4",
+          "file_path": "src/click/shell_completion.py",
+          "mutation_kind": "return_none",
+          "description": "Replace `return` with `return None` at line 376",
+          "killed": true,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "slug": "group-command-aliases",
+      "total_mutants": 5,
+      "killed_mutants": 5,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "outcomes": [
+        {
+          "mutant_id": "group-command-aliases-m1",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 1967",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "group-command-aliases-m2",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 1967",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "group-command-aliases-m3",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "return_none",
+          "description": "Replace `return` with `return None` at line 1968",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "group-command-aliases-m4",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 1970",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "group-command-aliases-m5",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 1970",
+          "killed": true,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "slug": "json-schema-help-export",
+      "total_mutants": 5,
+      "killed_mutants": 5,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "outcomes": [
+        {
+          "mutant_id": "json-schema-help-export-m1",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 1093",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "json-schema-help-export-m2",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 1093",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "json-schema-help-export-m3",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 1099",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "json-schema-help-export-m4",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "return_none",
+          "description": "Replace `return` with `return None` at line 1113",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "json-schema-help-export-m5",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 1836",
+          "killed": true,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "slug": "mutually-exclusive-options",
+      "total_mutants": 5,
+      "killed_mutants": 5,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "outcomes": [
+        {
+          "mutant_id": "mutually-exclusive-options-m1",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 1378",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "mutually-exclusive-options-m2",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 1379",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "mutually-exclusive-options-m3",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 1379",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "mutually-exclusive-options-m4",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 1381",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "mutually-exclusive-options-m5",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 1381",
+          "killed": true,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "slug": "prefixed-envvar-resolution",
+      "total_mutants": 5,
+      "killed_mutants": 5,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "outcomes": [
+        {
+          "mutant_id": "prefixed-envvar-resolution-m1",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 500",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "prefixed-envvar-resolution-m2",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 500",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "prefixed-envvar-resolution-m3",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 502",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "prefixed-envvar-resolution-m4",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "invert_cmp",
+          "description": "Invert comparison at line 502",
+          "killed": true,
+          "exit_code": 1
+        },
+        {
+          "mutant_id": "prefixed-envvar-resolution-m5",
+          "file_path": "src/click/core.py",
+          "mutation_kind": "negate_if",
+          "description": "Negate `if` condition at line 3586",
+          "killed": true,
+          "exit_code": 1
+        }
+      ]
+    }
+  ]
+}

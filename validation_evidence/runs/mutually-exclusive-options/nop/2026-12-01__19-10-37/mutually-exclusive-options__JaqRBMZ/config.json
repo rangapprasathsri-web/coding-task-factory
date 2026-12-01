@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "generated_tasks/mutually-exclusive-options"
+    },
+    "trial_name": "mutually-exclusive-options__JaqRBMZ",
+    "trials_dir": "validation_evidence/runs/mutually-exclusive-options/nop/2026-12-01__19-10-37",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8bb2cdeb-388f-4373-926f-066c29ce99b6"
+}

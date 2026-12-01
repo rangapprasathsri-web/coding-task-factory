@@ -1,0 +1,325 @@
+{
+  "repo_name": "pallets/click",
+  "repo_path": "/home/srirangapprasath/Documents/Innodata/coding-task-factory/baselines/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "tag_or_ref": "8.5.1",
+  "license_name": "BSD-3-Clause",
+  "modules": [
+    {
+      "path": "src/click/__init__.py",
+      "line_count": 144,
+      "classes": [],
+      "public_functions": []
+    },
+    {
+      "path": "src/click/_compat.py",
+      "line_count": 590,
+      "classes": [],
+      "public_functions": [
+        "is_ascii_encoding",
+        "get_best_encoding",
+        "get_binary_stdin",
+        "get_binary_stdout",
+        "get_binary_stderr",
+        "get_text_stdin",
+        "get_text_stdout",
+        "get_text_stderr",
+        "open_stream",
+        "strip_ansi",
+        "should_strip_ansi",
+        "term_len",
+        "isatty"
+      ]
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "line_count": 970,
+      "classes": [
+        "ProgressBar",
+        "Editor"
+      ],
+      "public_functions": [
+        "get_pager_file",
+        "open_url"
+      ]
+    },
+    {
+      "path": "src/click/_textwrap.py",
+      "line_count": 188,
+      "classes": [
+        "TextWrapper"
+      ],
+      "public_functions": []
+    },
+    {
+      "path": "src/click/_utils.py",
+      "line_count": 45,
+      "classes": [
+        "Sentinel"
+      ],
+      "public_functions": []
+    },
+    {
+      "path": "src/click/_winconsole.py",
+      "line_count": 292,
+      "classes": [
+        "ConsoleStream"
+      ],
+      "public_functions": []
+    },
+    {
+      "path": "src/click/core.py",
+      "line_count": 3825,
+      "classes": [
+        "ParameterSource",
+        "Context",
+        "Command",
+        "Group",
+        "CommandCollection",
+        "Parameter",
+        "Option",
+        "Argument"
+      ],
+      "public_functions": [
+        "batch",
+        "augment_usage_errors",
+        "iter_params_for_processing"
+      ]
+    },
+    {
+      "path": "src/click/decorators.py",
+      "line_count": 625,
+      "classes": [],
+      "public_functions": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator",
+        "pass_meta_key",
+        "command",
+        "command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "argument",
+        "option",
+        "confirmation_option",
+        "password_option",
+        "version_option",
+        "custom_version_option",
+        "help_option"
+      ]
+    },
+    {
+      "path": "src/click/exceptions.py",
+      "line_count": 378,
+      "classes": [
+        "ClickException",
+        "UsageError",
+        "BadParameter",
+        "MissingParameter",
+        "NoSuchOption",
+        "NoSuchCommand",
+        "BadOptionUsage",
+        "BadArgumentUsage",
+        "NoArgsIsHelpError",
+        "FileError",
+        "Abort",
+        "Exit"
+      ],
+      "public_functions": []
+    },
+    {
+      "path": "src/click/formatting.py",
+      "line_count": 320,
+      "classes": [
+        "HelpFormatter"
+      ],
+      "public_functions": [
+        "measure_table",
+        "iter_rows",
+        "wrap_text",
+        "join_options"
+      ]
+    },
+    {
+      "path": "src/click/globals.py",
+      "line_count": 67,
+      "classes": [],
+      "public_functions": [
+        "get_current_context",
+        "get_current_context",
+        "get_current_context",
+        "push_context",
+        "pop_context",
+        "resolve_color_default"
+      ]
+    },
+    {
+      "path": "src/click/parser.py",
+      "line_count": 533,
+      "classes": [],
+      "public_functions": []
+    },
+    {
+      "path": "src/click/shell_completion.py",
+      "line_count": 796,
+      "classes": [
+        "CompletionItem",
+        "ShellComplete",
+        "BashComplete",
+        "ZshComplete",
+        "FishComplete",
+        "PowerShellComplete"
+      ],
+      "public_functions": [
+        "shell_complete",
+        "add_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "split_arg_string"
+      ]
+    },
+    {
+      "path": "src/click/termui.py",
+      "line_count": 1024,
+      "classes": [],
+      "public_functions": [
+        "hidden_prompt_func",
+        "prompt",
+        "prompt",
+        "prompt",
+        "confirm",
+        "get_pager_file",
+        "echo_via_pager",
+        "progressbar",
+        "progressbar",
+        "progressbar",
+        "clear",
+        "style",
+        "unstyle",
+        "secho",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "launch",
+        "getchar",
+        "raw_terminal",
+        "pause"
+      ]
+    },
+    {
+      "path": "src/click/testing.py",
+      "line_count": 796,
+      "classes": [
+        "EchoingStdin",
+        "BytesIOCopy",
+        "StreamMixer",
+        "Result",
+        "CliRunner"
+      ],
+      "public_functions": [
+        "make_input_stream"
+      ]
+    },
+    {
+      "path": "src/click/types.py",
+      "line_count": 1437,
+      "classes": [
+        "ParamTypeInfoDict",
+        "ParamType",
+        "CompositeParamType",
+        "FuncParamType",
+        "UnprocessedParamType",
+        "StringParamType",
+        "Choice",
+        "DateTimeInfoDict",
+        "DateTime",
+        "IntParamType",
+        "IntRange",
+        "FloatParamType",
+        "FloatRange",
+        "BoolParamType",
+        "UUIDParameterType",
+        "FileInfoDict",
+        "File",
+        "PathInfoDict",
+        "Path",
+        "TupleInfoDict",
+        "Tuple",
+        "OptionHelpExtra"
+      ],
+      "public_functions": [
+        "convert_type",
+        "convert_type",
+        "convert_type",
+        "convert_type"
+      ]
+    },
+    {
+      "path": "src/click/utils.py",
+      "line_count": 676,
+      "classes": [],
+      "public_functions": [
+        "make_str",
+        "echo",
+        "open_file",
+        "format_filename",
+        "get_app_dir"
+      ]
+    }
+  ],
+  "test_files": [
+    "tests/test_abort_interrupt.py",
+    "tests/test_arguments.py",
+    "tests/test_basic.py",
+    "tests/test_chain.py",
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py",
+    "tests/test_compat.py",
+    "tests/test_context.py",
+    "tests/test_custom_classes.py",
+    "tests/test_defaults.py",
+    "tests/test_deprecations.py",
+    "tests/test_exceptions/test_FileError.py",
+    "tests/test_formatting.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_options.py",
+    "tests/test_parser.py",
+    "tests/test_shell_completion.py",
+    "tests/test_stream_lifecycle.py",
+    "tests/test_termui.py",
+    "tests/test_testing.py",
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_File.py",
+    "tests/test_types/test_FloatRange.py",
+    "tests/test_types/test_FuncParamType.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_Path.py",
+    "tests/test_types/test_convert_type.py",
+    "tests/test_utils/test_KeepOpenFile.py",
+    "tests/test_utils/test_LazyFile.py",
+    "tests/test_utils/test__detect_program_name.py",
+    "tests/test_utils/test__expand_args.py",
+    "tests/test_utils/test_confirm.py",
+    "tests/test_utils/test_echo.py",
+    "tests/test_utils/test_echo_via_pager.py",
+    "tests/test_utils/test_format_filename.py",
+    "tests/test_utils/test_make_default_short_help.py",
+    "tests/test_utils/test_open_file.py",
+    "tests/test_utils/test_prompt.py",
+    "tests/test_utils/test_sentinel.py",
+    "tests/test_utils/test_style.py"
+  ]
+}

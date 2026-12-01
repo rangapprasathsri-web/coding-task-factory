@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_raises_usage_error",
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_allows_single_option",
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_ignores_defaults_and_env",
+  "tests/test_feature_mutually_exclusive_options.py::test_mutually_exclusive_attribute_stored"
+]

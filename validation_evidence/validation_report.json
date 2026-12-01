@@ -1,0 +1,52 @@
+{
+  "total_tasks": 5,
+  "passed_tasks": 5,
+  "all_passed": true,
+  "results": [
+    {
+      "slug": "completion-candidate-ranking",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "passed": true,
+      "nop_log_dir": "validation_evidence/runs/completion-candidate-ranking/nop",
+      "oracle_log_dir": "validation_evidence/runs/completion-candidate-ranking/oracle",
+      "error": null
+    },
+    {
+      "slug": "group-command-aliases",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "passed": true,
+      "nop_log_dir": "validation_evidence/runs/group-command-aliases/nop",
+      "oracle_log_dir": "validation_evidence/runs/group-command-aliases/oracle",
+      "error": null
+    },
+    {
+      "slug": "json-schema-help-export",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "passed": true,
+      "nop_log_dir": "validation_evidence/runs/json-schema-help-export/nop",
+      "oracle_log_dir": "validation_evidence/runs/json-schema-help-export/oracle",
+      "error": null
+    },
+    {
+      "slug": "mutually-exclusive-options",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "passed": true,
+      "nop_log_dir": "validation_evidence/runs/mutually-exclusive-options/nop",
+      "oracle_log_dir": "validation_evidence/runs/mutually-exclusive-options/oracle",
+      "error": null
+    },
+    {
+      "slug": "prefixed-envvar-resolution",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "passed": true,
+      "nop_log_dir": "validation_evidence/runs/prefixed-envvar-resolution/nop",
+      "oracle_log_dir": "validation_evidence/runs/prefixed-envvar-resolution/oracle",
+      "error": null
+    }
+  ]
+}

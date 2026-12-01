@@ -1,0 +1,5 @@
+[
+  "tests/test_feature_group_command_aliases.py::test_invoke_subcommand_via_alias",
+  "tests/test_feature_group_command_aliases.py::test_unknown_alias_fails",
+  "tests/test_feature_group_command_aliases.py::test_help_displays_aliases"
+]

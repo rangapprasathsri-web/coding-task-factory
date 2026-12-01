@@ -1,0 +1,5 @@
+[
+  "tests/test_feature_prefixed_envvar_resolution.py::test_flat_envvar_prefix_on_subcommand",
+  "tests/test_feature_prefixed_envvar_resolution.py::test_cli_overrides_envvar_prefix",
+  "tests/test_feature_prefixed_envvar_resolution.py::test_allow_from_autoenv_false_skips_envvar_prefix"
+]

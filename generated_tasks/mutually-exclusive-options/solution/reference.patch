@@ -1,0 +1,45 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,17 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        for param in self.get_params(ctx):
++            if isinstance(param, Option) and param.mutually_exclusive and param.name:
++                if ctx.get_parameter_source(param.name) == ParameterSource.COMMANDLINE:
++                    for other_name in param.mutually_exclusive:
++                        if ctx.get_parameter_source(other_name) == ParameterSource.COMMANDLINE:
++                            raise UsageError(
++                                f"Illegal usage: option '{param.name}' cannot be used "
++                                f"together with '{other_name}'.",
++                                ctx=ctx,
++                            )
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2979,6 +2990,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    mutually_exclusive: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3011,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: cabc.Sequence[str] = (),
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3009,6 +3022,7 @@ class Option(Parameter):
+             help=help,
+             **attrs,
+         )
++        self.mutually_exclusive = tuple(mutually_exclusive)
+ 
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.

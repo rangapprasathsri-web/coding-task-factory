@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-01__19-14-20",
+    "jobs_dir": "validation_evidence/runs/json-schema-help-export/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/json-schema-help-export"
+        }
+    ]
+}

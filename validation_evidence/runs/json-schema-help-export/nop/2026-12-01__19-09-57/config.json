@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "validation_evidence/runs/json-schema-help-export/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/json-schema-help-export"
+        }
+    ]
+}

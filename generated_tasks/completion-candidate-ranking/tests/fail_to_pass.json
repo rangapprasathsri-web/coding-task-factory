@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_completion_candidate_ranking.py::test_completion_item_priority_default_and_custom",
+  "tests/test_feature_completion_candidate_ranking.py::test_get_completions_ranks_by_priority_and_prefix",
+  "tests/test_feature_completion_candidate_ranking.py::test_get_completions_sorts_by_priority_when_incomplete_empty",
+  "tests/test_feature_completion_candidate_ranking.py::test_get_completions_prefix_before_non_prefix_at_equal_priority"
+]

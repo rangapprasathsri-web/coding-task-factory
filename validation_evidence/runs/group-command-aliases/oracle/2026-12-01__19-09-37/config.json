@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "validation_evidence/runs/group-command-aliases/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/group-command-aliases"
+        }
+    ]
+}

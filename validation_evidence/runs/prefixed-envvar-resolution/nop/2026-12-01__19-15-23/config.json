@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "validation_evidence/runs/prefixed-envvar-resolution/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/prefixed-envvar-resolution"
+        }
+    ]
+}

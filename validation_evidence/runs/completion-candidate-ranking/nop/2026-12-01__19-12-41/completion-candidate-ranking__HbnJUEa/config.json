@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "generated_tasks/completion-candidate-ranking"
+    },
+    "trial_name": "completion-candidate-ranking__HbnJUEa",
+    "trials_dir": "validation_evidence/runs/completion-candidate-ranking/nop/2026-12-01__19-12-41",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ef1d9b17-769c-4c56-8d63-a874476c70e8"
+}

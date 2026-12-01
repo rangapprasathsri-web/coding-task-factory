@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks/group-command-aliases"
+    },
+    "trial_name": "group-command-aliases__FbhmAMs",
+    "trials_dir": "validation_evidence/runs/group-command-aliases/oracle/2026-12-01__19-09-37",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "380cd957-c54e-40aa-9454-49b237a28d9e"
+}

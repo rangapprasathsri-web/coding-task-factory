@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "validation_evidence/runs/completion-candidate-ranking/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/completion-candidate-ranking"
+        }
+    ]
+}
