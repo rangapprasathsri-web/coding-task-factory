@@ -1,4 +1,4 @@
-# Coding Task Factory — Innodata Frontier AI Hackathon 2026 (Track 1)
+# Coding Task Factory 
 
 Automated, repeatable pipeline that analyzes `pallets/click` at a pinned baseline commit, generates 5 substantively distinct feature-development coding tasks across 5 behavioral variation axes, packages them in Harbor v0.25.x format, validates `nop == 0.0` and `oracle == 1.0` inside Docker, and verifies test-suite quality via AST mutation testing.
 
